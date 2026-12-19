@@ -4,6 +4,12 @@ Paste a job posting. It comes back with what the posting actually asks for, whic
 those requirements he can back up with real work, and drafted answers written only
 from things that exist.
 
+Live demo: **https://application-copilot.onrender.com** — press "Use a sample" and then
+"Analyse posting". It runs on a free instance, so the first visit after a quiet period takes
+about half a minute to wake.
+
+![The deployed copilot after analysing a backend posting](docs/copilot-result.png)
+
 The rule the whole thing is built around: **it is not allowed to invent experience.**
 If a posting asks for Docker and there is no Docker anywhere in the profile, the draft
 says so and offers the nearest thing that is true. That constraint is enforced in code,
