@@ -1,0 +1,13 @@
+{
+  "name": "application-copilot",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Reads a job posting, matches it against a verified profile, and drafts application answers from evidence only.",
+  "scripts": {
+    "install:all": "npm --prefix server install --no-audit --no-fund && npm --prefix web install --no-audit --no-fund",
+    "build": "npm --prefix server run build && npm --prefix web run build",
+    "start": "node server/dist/index.js",
+    "test": "npm --prefix server test"
+  },
+  "engines": { "node": ">=20" }
+}

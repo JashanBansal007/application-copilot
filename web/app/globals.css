@@ -1,0 +1,70 @@
+:root {
+  --paper: #fbfaf7;
+  --panel: #ffffff;
+  --ink: #1c1b19;
+  --ink-soft: #5d5a54;
+  --line: #e3ded4;
+  --accent: #2b5d8a;
+  --good: #2f6f4f;
+  --good-soft: #eaf2ec;
+  --bad: #a33a2a;
+  --bad-soft: #fbeeea;
+  --radius: 10px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+.topbar {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 22px; border-bottom: 1px solid var(--line); background: var(--panel);
+}
+.mark { width: 11px; height: 11px; border-radius: 3px; background: var(--accent); display: inline-block; }
+.tagline { color: var(--ink-soft); font-size: 13px; }
+.layout { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 0; }
+@media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+.panel { padding: 22px; }
+.panel--input { border-right: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; gap: 8px; }
+.label { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-soft); margin-top: 10px; }
+.textarea {
+  width: 100%; min-height: 260px; resize: vertical; padding: 12px;
+  border: 1px solid var(--line); border-radius: var(--radius); font: inherit; background: #fff;
+}
+.input { padding: 9px 12px; border: 1px solid var(--line); border-radius: var(--radius); font: inherit; }
+.row { display: flex; align-items: center; justify-content: space-between; }
+.hint, .muted { color: var(--ink-soft); font-size: 12.5px; }
+.small { font-size: 12px; }
+.button { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 7px 12px; font-size: 13px; }
+.button:disabled { opacity: .55; cursor: not-allowed; }
+.button--ghost { border-color: transparent; color: var(--ink-soft); }
+.button--ghost:hover { background: #f2efe9; color: var(--ink); }
+.button--primary { background: var(--accent); border-color: var(--accent); color: #fff; padding: 10px 16px; margin-top: 8px; }
+.button--primary:hover:not(:disabled) { background: #244e73; }
+.error { color: var(--bad); font-size: 13px; }
+.empty h2 { margin: 0 0 8px; font-size: 1.4em; letter-spacing: -.02em; }
+.empty p { color: var(--ink-soft); max-width: 52ch; }
+.coverage { display: flex; gap: 24px; align-items: baseline; padding: 14px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+.coverage__number { font-size: 2em; font-weight: 600; letter-spacing: -.02em; display: block; }
+.coverage__detail { display: flex; gap: 16px; color: var(--ink-soft); font-size: 13px; flex-wrap: wrap; }
+.section-title { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-soft); margin: 26px 0 10px; }
+.requirements { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.req { border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; background: var(--panel); }
+.req--matched { border-left: 3px solid var(--good); }
+.req--gap { border-left: 3px solid var(--bad); background: var(--bad-soft); }
+.req__text { font-size: 14px; }
+.pill { font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; padding: 2px 7px; border-radius: 999px; margin-right: 8px; }
+.pill--must { background: #e8eef5; color: var(--accent); }
+.pill--nice { background: #f2efe9; color: var(--ink-soft); }
+.req__evidence { margin-top: 6px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.chip { background: var(--good-soft); color: var(--good); border-radius: 999px; padding: 1px 8px; font-size: 12px; }
+.req__gap { margin-top: 6px; font-size: 12.5px; color: var(--bad); }
+.draft { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); padding: 14px 16px; margin-bottom: 12px; }
+.draft__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.draft__head h3 { margin: 0; font-size: 15px; }
+.draft__body { margin: 8px 0 6px; max-width: 70ch; }
