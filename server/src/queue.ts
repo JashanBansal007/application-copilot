@@ -88,7 +88,10 @@ export function startWorker(): () => void {
       const job = await claimNext();
       if (job) {
         await processOne(job);
-        return; // immediately look for the next one
+        // Look for the next job immediately, but keep the loop alive: returning
+        // here without scheduling again means the worker dies after one job.
+        setTimeout(tick, 0);
+        return;
       }
     } catch (err) {
       console.error('[worker] tick failed', err);
